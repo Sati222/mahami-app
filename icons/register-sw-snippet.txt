@@ -1,0 +1,9 @@
+أضف هذا المقطع في آخر ملف script.js بعد بقية الأكواد:
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("تم تجهيز التطبيق للعمل دون اتصال عند توفر الملفات المخزنة"))
+      .catch((error) => console.error("تعذر تسجيل Service Worker:", error));
+  });
+}
